@@ -119,51 +119,51 @@ module CommandProcessor
                     begin
                         cp_state <= CP_HANDSHAKE_PREP;
                     end
-                    // else if(pkt_cmd == 2)
-                    // begin
-                    //     if(pkt_sub_cmd == 0)
-                    //     begin
-                    //         cp_state <= CP_FETCH_OP1;
-                    //     end
-                    //     else if(pkt_sub_cmd == 1)
-                    //     begin
-                    //         cp_state <= CP_FETCH_OP2;
-                    //     end
-                    //     else if(pkt_sub_cmd == 2)
-                    //     begin
-                    //         cp_state <= CP_ADD;
-                    //     end
-                    // end
-                    // else if(pkt_cmd == 3)
-                    // begin
-                    //     if(pkt_sub_cmd == 0)
-                    //     begin
-                    //         cp_state <= CP_FETCH_OP1;
-                    //     end
-                    //     else if(pkt_sub_cmd == 1)
-                    //     begin
-                    //         cp_state <= CP_FETCH_OP2;
-                    //     end
-                    //     else if(pkt_sub_cmd == 2)
-                    //     begin
-                    //         cp_state <= CP_MUL;
-                    //     end
-                    // end
-                    // else if(pkt_cmd == 4)
-                    // begin
-                    //     if(pkt_sub_cmd == 0)
-                    //     begin
-                    //         cp_state <= CP_FETCH_OP1;
-                    //     end
-                    //     else if(pkt_sub_cmd == 1)
-                    //     begin
-                    //         cp_state <= CP_FETCH_OP2;
-                    //     end
-                    //     else if(pkt_sub_cmd == 2)
-                    //     begin
-                    //         cp_state <= CP_DIVP2;
-                    //     end
-                    // end
+                    else if(pkt_cmd == 2)
+                    begin
+                        if(pkt_sub_cmd == 0)
+                        begin
+                            cp_state <= CP_FETCH_OP1;
+                        end
+                        else if(pkt_sub_cmd == 1)
+                        begin
+                            cp_state <= CP_FETCH_OP2;
+                        end
+                        else if(pkt_sub_cmd == 2)
+                        begin
+                            cp_state <= CP_ADD;
+                        end
+                    end
+                    else if(pkt_cmd == 3)
+                    begin
+                        if(pkt_sub_cmd == 0)
+                        begin
+                            cp_state <= CP_FETCH_OP1;
+                        end
+                        else if(pkt_sub_cmd == 1)
+                        begin
+                            cp_state <= CP_FETCH_OP2;
+                        end
+                        else if(pkt_sub_cmd == 2)
+                        begin
+                            cp_state <= CP_MUL;
+                        end
+                    end
+                    else if(pkt_cmd == 4)
+                    begin
+                        if(pkt_sub_cmd == 0)
+                        begin
+                            cp_state <= CP_FETCH_OP1;
+                        end
+                        else if(pkt_sub_cmd == 1)
+                        begin
+                            cp_state <= CP_FETCH_OP2;
+                        end
+                        else if(pkt_sub_cmd == 2)
+                        begin
+                            cp_state <= CP_DIVP2;
+                        end
+                    end
                     else
                     begin
                         cp_state <= CP_PACKET_DECODE;
@@ -232,201 +232,201 @@ module CommandProcessor
                     end
                 end
                 
-                // CP_MEM_FETCH_PREP:
-                // begin
-                //     tx_packet_ready <= 0;
-                //     tx_cmd_id <= tx_cmd_id + 1;
+                CP_MEM_FETCH_PREP:
+                begin
+                    tx_packet_ready <= 0;
+                    tx_cmd_id <= tx_cmd_id + 1;
 
-                //     delay_counter <= 0;
-                //     delay_cycles <= 2;
-                //     delay_restore_state <= CP_MEM_FETCH;
-                //     cp_state <= CP_DELAY;
-                // end
+                    delay_counter <= 0;
+                    delay_cycles <= 2;
+                    delay_restore_state <= CP_MEM_FETCH;
+                    cp_state <= CP_DELAY;
+                end
 
-                // CP_MEM_FETCH:
-                // begin
-                //     tx_packet[7:0] <= tx_cmd_id;
-                //     tx_packet[15:8] <= 0;
-                //     tx_packet[23:16] <= 0;
-                //     tx_packet[31:24] <= 0;
-                //     tx_packet[63:32] <= mem_fetch_addr;
-                //     tx_packet_ready <= 1;
+                CP_MEM_FETCH:
+                begin
+                    tx_packet[7:0] <= tx_cmd_id;
+                    tx_packet[15:8] <= 0;
+                    tx_packet[23:16] <= 0;
+                    tx_packet[31:24] <= 0;
+                    tx_packet[63:32] <= mem_fetch_addr;
+                    tx_packet_ready <= 1;
 
-                //     wait_restore_state <= CP_MEM_FETCH_END;
-                //     cp_state <= CP_TX_PACKET_SENT_WAIT;
-                // end
+                    wait_restore_state <= CP_MEM_FETCH_END;
+                    cp_state <= CP_TX_PACKET_SENT_WAIT;
+                end
 
-                // CP_MEM_FETCH_END:
-                // begin
-                //     if(rx_packet_ready == 1)
-                //     begin
-                //         if(rx_packet[7:0] == tx_cmd_id && rx_packet[15:8] == 8'd1 
-                //             && rx_packet[23:16] == 8'd0 && rx_packet[31:24] == 8'd0)
-                //         begin
-                //             mem_val <= $signed(rx_packet[63:32]);
-                //             cp_state <= mem_op_restore_state;
-                //         end
-                //         else
-                //         begin
-                //             cp_state <= CP_MEM_FETCH_END;
-                //         end
-                //     end
-                //     else
-                //     begin
-                //         cp_state <= CP_MEM_FETCH_END;
-                //     end
-                // end
+                CP_MEM_FETCH_END:
+                begin
+                    if(rx_packet_ready == 1)
+                    begin
+                        if(rx_packet[7:0] == tx_cmd_id && rx_packet[15:8] == 8'd1 
+                            && rx_packet[23:16] == 8'd0 && rx_packet[31:24] == 8'd0)
+                        begin
+                            mem_val <= $signed(rx_packet[63:32]);
+                            cp_state <= mem_op_restore_state;
+                        end
+                        else
+                        begin
+                            cp_state <= CP_MEM_FETCH_END;
+                        end
+                    end
+                    else
+                    begin
+                        cp_state <= CP_MEM_FETCH_END;
+                    end
+                end
 
-                // CP_MEM_WRITE_ADDR_PREP:
-                // begin
-                //     tx_packet_ready <= 0;
-                //     tx_cmd_id <= tx_cmd_id + 1;
+                CP_MEM_WRITE_ADDR_PREP:
+                begin
+                    tx_packet_ready <= 0;
+                    tx_cmd_id <= tx_cmd_id + 1;
 
-                //     delay_counter <= 0;
-                //     delay_cycles <= 2;
-                //     delay_restore_state <= CP_MEM_WRITE_ADDR;
-                //     cp_state <= CP_DELAY;
-                // end
+                    delay_counter <= 0;
+                    delay_cycles <= 2;
+                    delay_restore_state <= CP_MEM_WRITE_ADDR;
+                    cp_state <= CP_DELAY;
+                end
 
-                // CP_MEM_WRITE_ADDR:
-                // begin
-                //     tx_packet[7:0] <= tx_cmd_id;
-                //     tx_packet[15:8] <= 0;
-                //     tx_packet[23:16] <= 0;
-                //     tx_packet[31:24] <= 1;
-                //     tx_packet[63:32] <= mem_write_addr;
-                //     tx_packet_ready <= 1;
+                CP_MEM_WRITE_ADDR:
+                begin
+                    tx_packet[7:0] <= tx_cmd_id;
+                    tx_packet[15:8] <= 0;
+                    tx_packet[23:16] <= 0;
+                    tx_packet[31:24] <= 1;
+                    tx_packet[63:32] <= mem_write_addr;
+                    tx_packet_ready <= 1;
 
-                //     cp_state <= CP_MEM_WRITE_VAL_PREP;
-                // end
+                    cp_state <= CP_MEM_WRITE_VAL_PREP;
+                end
 
-                // CP_MEM_WRITE_VAL_PREP:
-                // begin
-                //     if(tx_packet_sent == 1)
-                //     begin
-                //         tx_packet_ready <= 0;
-                //         tx_cmd_id <= tx_cmd_id + 1;
+                CP_MEM_WRITE_VAL_PREP:
+                begin
+                    if(tx_packet_sent == 1)
+                    begin
+                        tx_packet_ready <= 0;
+                        tx_cmd_id <= tx_cmd_id + 1;
 
-                //         delay_counter <= 0;
-                //         delay_cycles <= 2;
-                //         delay_restore_state <= CP_MEM_WRITE_VAL;
-                //         cp_state <= CP_DELAY;
-                //     end
-                //     else
-                //     begin
-                //         cp_state <= CP_MEM_WRITE_VAL_PREP;
-                //     end
-                // end
+                        delay_counter <= 0;
+                        delay_cycles <= 2;
+                        delay_restore_state <= CP_MEM_WRITE_VAL;
+                        cp_state <= CP_DELAY;
+                    end
+                    else
+                    begin
+                        cp_state <= CP_MEM_WRITE_VAL_PREP;
+                    end
+                end
 
-                // CP_MEM_WRITE_VAL:
-                // begin
-                //     tx_packet[7:0] <= tx_cmd_id;
-                //     tx_packet[15:8] <= 0;
-                //     tx_packet[23:16] <= 0;
-                //     tx_packet[31:24] <= 1;
-                //     tx_packet[63:32] <= $signed(mem_val);
-                //     tx_packet_ready <= 1;
+                CP_MEM_WRITE_VAL:
+                begin
+                    tx_packet[7:0] <= tx_cmd_id;
+                    tx_packet[15:8] <= 0;
+                    tx_packet[23:16] <= 0;
+                    tx_packet[31:24] <= 1;
+                    tx_packet[63:32] <= $signed(mem_val);
+                    tx_packet_ready <= 1;
                     
-                //     wait_restore_state <= CP_MEM_WRITE_END;
-                //     cp_state <= CP_TX_PACKET_SENT_WAIT;
-                // end
+                    wait_restore_state <= CP_MEM_WRITE_END;
+                    cp_state <= CP_TX_PACKET_SENT_WAIT;
+                end
 
-                // CP_MEM_WRITE_END:
-                // begin
-                //     if(rx_packet_ready == 1)
-                //     begin
-                //         if(rx_packet[7:0] == tx_cmd_id && rx_packet[15:8] == 1 
-                //             && rx_packet[23:16] == 0 && rx_packet[31:24] == 1)
-                //         begin
-                //             cp_state <= mem_op_restore_state;
-                //         end
-                //     end
-                //     else
-                //     begin
-                //         cp_state <= CP_MEM_WRITE_END;
-                //     end
-                // end
+                CP_MEM_WRITE_END:
+                begin
+                    if(rx_packet_ready == 1)
+                    begin
+                        if(rx_packet[7:0] == tx_cmd_id && rx_packet[15:8] == 1 
+                            && rx_packet[23:16] == 0 && rx_packet[31:24] == 1)
+                        begin
+                            cp_state <= mem_op_restore_state;
+                        end
+                    end
+                    else
+                    begin
+                        cp_state <= CP_MEM_WRITE_END;
+                    end
+                end
 
-                // CP_FETCH_OP1:
-                // begin
-                //     mem_fetch_addr <= rx_packet[63:32];
+                CP_FETCH_OP1:
+                begin
+                    mem_fetch_addr <= rx_packet[63:32];
 
-                //     mem_op_restore_state <= CP_FETCH_OP1_END;
-                //     cp_state <= CP_MEM_FETCH_PREP;
-                // end
+                    mem_op_restore_state <= CP_FETCH_OP1_END;
+                    cp_state <= CP_MEM_FETCH_PREP;
+                end
 
-                // CP_FETCH_OP1_END:
-                // begin
-                //     op_1 <= mem_val;
-                //     cp_state <= CP_CMD_END_PREP;
-                // end
+                CP_FETCH_OP1_END:
+                begin
+                    op_1 <= mem_val;
+                    cp_state <= CP_CMD_END_PREP;
+                end
 
-                // CP_FETCH_OP2:
-                // begin
-                //     mem_fetch_addr <= rx_packet[63:32];
+                CP_FETCH_OP2:
+                begin
+                    mem_fetch_addr <= rx_packet[63:32];
 
-                //     mem_op_restore_state <= CP_FETCH_OP2_END;
-                //     cp_state <= CP_MEM_FETCH_PREP;
-                // end
+                    mem_op_restore_state <= CP_FETCH_OP2_END;
+                    cp_state <= CP_MEM_FETCH_PREP;
+                end
 
-                // CP_FETCH_OP2_END:
-                // begin
-                //     op_2 <= mem_val;
-                //     cp_state <= CP_CMD_END_PREP;
-                // end
+                CP_FETCH_OP2_END:
+                begin
+                    op_2 <= mem_val;
+                    cp_state <= CP_CMD_END_PREP;
+                end
 
-                // CP_CMD_END_PREP:
-                // begin
-                //     tx_packet_ready <= 0;
+                CP_CMD_END_PREP:
+                begin
+                    tx_packet_ready <= 0;
                     
-                //     delay_counter <= 0;
-                //     delay_cycles <= 2;
-                //     delay_restore_state <= CP_CMD_END;
-                //     cp_state <= CP_DELAY;
-                // end
+                    delay_counter <= 0;
+                    delay_cycles <= 2;
+                    delay_restore_state <= CP_CMD_END;
+                    cp_state <= CP_DELAY;
+                end
 
-                // CP_CMD_END:
-                // begin
-                //     tx_packet[7:0] <= pkt_id;
-                //     tx_packet[15:8] <= 1;
-                //     tx_packet[23:16] <= pkt_cmd;
-                //     tx_packet[31:24] <= pkt_sub_cmd;
-                //     tx_packet[63:32] <= 0;
-                //     tx_packet_ready <= 1;
+                CP_CMD_END:
+                begin
+                    tx_packet[7:0] <= pkt_id;
+                    tx_packet[15:8] <= 1;
+                    tx_packet[23:16] <= pkt_cmd;
+                    tx_packet[31:24] <= pkt_sub_cmd;
+                    tx_packet[63:32] <= 0;
+                    tx_packet_ready <= 1;
 
-                //     wait_restore_state <= CP_STOP;
-                //     cp_state <= CP_TX_PACKET_SENT_WAIT;
-                // end
+                    wait_restore_state <= CP_STOP;
+                    cp_state <= CP_TX_PACKET_SENT_WAIT;
+                end
 
-                // CP_ADD:
-                // begin
-                //     mem_write_addr <= rx_packet[63:32];
+                CP_ADD:
+                begin
+                    mem_write_addr <= rx_packet[63:32];
 
-                //     mem_val <= op_1 + op_2;
+                    mem_val <= op_1 + op_2;
 
-                //     mem_op_restore_state <= CP_CMD_END_PREP;
-                //     cp_state <= CP_MEM_WRITE_ADDR_PREP;
-                // end
+                    mem_op_restore_state <= CP_CMD_END_PREP;
+                    cp_state <= CP_MEM_WRITE_ADDR_PREP;
+                end
 
-                // CP_MUL:
-                // begin
-                //     mem_write_addr <= rx_packet[63:32];
+                CP_MUL:
+                begin
+                    mem_write_addr <= rx_packet[63:32];
 
-                //     mem_val <= op_1 * op_2;
+                    mem_val <= op_1 * op_2;
 
-                //     mem_op_restore_state <= CP_CMD_END_PREP;
-                //     cp_state <= CP_MEM_WRITE_ADDR_PREP;
-                // end
+                    mem_op_restore_state <= CP_CMD_END_PREP;
+                    cp_state <= CP_MEM_WRITE_ADDR_PREP;
+                end
 
-                // CP_DIVP2:
-                // begin
-                //     mem_write_addr <= rx_packet[63:32];
+                CP_DIVP2:
+                begin
+                    mem_write_addr <= rx_packet[63:32];
 
-                //     mem_val <= op_1 >>> op_2;
+                    mem_val <= op_1 >>> op_2;
 
-                //     mem_op_restore_state <= CP_CMD_END_PREP;
-                //     cp_state <= CP_MEM_WRITE_ADDR_PREP;
-                // end
+                    mem_op_restore_state <= CP_CMD_END_PREP;
+                    cp_state <= CP_MEM_WRITE_ADDR_PREP;
+                end
 
                 default: cp_state <= CP_IDLE;
             endcase 
